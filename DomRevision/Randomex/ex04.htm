@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f1f5f9;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .task {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        .completed {
+            background: #dcfce7;
+            text-decoration: line-through;
+        }
+
+        .complete {
+            background: #16a34a;
+            color: white;
+        }
+
+        .delete {
+            background: #dc2626;
+            color: white;
+        }
+
+        .add {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Task Manager</h1>
+
+    <form id="task-form">
+
+        <input
+            type="text"
+            id="task-input"
+            placeholder="Enter a new task"
+        >
+
+        <button class="add" type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+    <div id="task-container">
+
+        <div class="task">
+
+            <span>Complete JavaScript homework</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+
+        </div>
+
+        <div class="task">
+
+            <span>Revise DOM Traversal</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+
+        </div>
+
+        <div class="task">
+
+            <span>Practice Array Methods</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const taskContainer = document.getElementById("task-container");
+        const taskForm = document.getElementById("task-form");
+        const taskInput = document.getElementById("task-input");
+
+        taskContainer.addEventListener("click", (event) => {
+            if (event.target.matches(".complete")) {
+                const taskCard = event.target.parentElement.parentElement;
+                taskCard.classList.add("completed");
+                event.target.textContent = "Completed";
+            }
+
+            if (event.target.matches(".delete")) {
+                const taskCard = event.target.parentElement.parentElement;
+                taskCard.remove();
+            }
+        });
+
+        taskForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const taskName = taskInput.value.trim();
+
+            if (taskName === "") {
+                return;
+            }
+
+            const taskCard = document.createElement("div");
+            taskCard.classList.add("task");
+
+            const taskText = document.createElement("span");
+            taskText.textContent = taskName;
+
+            const buttonDiv = document.createElement("div");
+
+            const completeBtn = document.createElement("button");
+            completeBtn.classList.add("complete");
+            completeBtn.textContent = "Complete";
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.classList.add("delete");
+            deleteBtn.textContent = "Delete";
+
+            buttonDiv.appendChild(completeBtn);
+            buttonDiv.appendChild(deleteBtn);
+
+            taskCard.appendChild(taskText);
+            taskCard.appendChild(buttonDiv);
+
+            taskContainer.appendChild(taskCard);
+
+            taskInput.value = "";
+        });
+    </script>
+
+</body>
+</html>
