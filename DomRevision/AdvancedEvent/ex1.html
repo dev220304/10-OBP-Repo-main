@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Event Controller</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .controller {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .display {
+            background: #e0f2fe;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .key {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .status {
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .shortcut-message {
+            margin-top: 20px;
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controller">
+
+        <h1>Keyboard Controller</h1>
+
+        <div class="display">
+            <p>Last Pressed Key</p>
+            <div class="key" id="keyDisplay">None</div>
+        </div>
+
+        <div class="status">
+            <p id="keyStatus">Status: Waiting for input</p>
+            <p id="modifierStatus">Ctrl: No | Shift: No | Alt: No</p>
+        </div>
+
+        <div class="shortcut-message" id="shortcutMessage">
+            Try using keyboard shortcuts!
+        </div>
+
+    </div>
+
+        <script>
+        const keyDisplay = document.getElementById("keyDisplay");
+        const keyStatus = document.getElementById("keyStatus");
+        const modifierStatus = document.getElementById("modifierStatus");
+        const shortcutMessage = document.getElementById("shortcutMessage");
+
+        function updateModifiers(event) {
+            const ctrl = event.ctrlKey ? "Yes" : "No";
+            const shift = event.shiftKey ? "Yes" : "No";
+            const alt = event.altKey ? "Yes" : "No";
+            modifierStatus.textContent = "Ctrl: " + ctrl + " | Shift: " + shift + " | Alt: " + alt;
+            console.log("Modifiers - Ctrl:", ctrl, "| Shift:", shift, "| Alt:", alt);
+        }
+
+        document.addEventListener("keydown", (event) => {
+            console.log("Key Pressed:", event.key);
+            console.log("Key Code:", event.code);
+            console.log("Ctrl:", event.ctrlKey, "| Shift:", event.shiftKey, "| Alt:", event.altKey);
+
+            keyDisplay.textContent = event.key;
+            keyStatus.textContent = "Status: Pressed - " + event.key;
+            updateModifiers(event);
+
+            if (event.ctrlKey && event.key.toLowerCase() === "s") {
+                event.preventDefault();
+                shortcutMessage.textContent = "Ctrl + S pressed! Custom Save triggered.";
+                console.log("Shortcut Detected: Ctrl + S - Custom Save triggered");
+                return;
+            }
+
+            if (event.shiftKey && event.key.toLowerCase() === "a") {
+                shortcutMessage.textContent = "Shift + A pressed! Special Action triggered.";
+                console.log("Shortcut Detected: Shift + A - Special Action triggered");
+                return;
+            }
+
+            if (event.altKey && event.key === "Enter") {
+                shortcutMessage.textContent = "Alt + Enter pressed! Submit triggered.";
+                console.log("Shortcut Detected: Alt + Enter - Submit triggered");
+                return;
+            }
+
+            if (event.key === "Escape") {
+                keyDisplay.textContent = "None";
+                keyStatus.textContent = "Status: Waiting for input";
+                modifierStatus.textContent = "Ctrl: No | Shift: No | Alt: No";
+                shortcutMessage.textContent = "Reset! Try using keyboard shortcuts!";
+                console.log("Escape pressed - Reset done");
+            }
+        });
+
+        document.addEventListener("keyup", (event) => {
+            console.log("Key Released:", event.key);
+            keyStatus.textContent = "Status: Released - " + event.key;
+            updateModifiers(event);
+        });
+    </script>
+
+</body>
+</html>
