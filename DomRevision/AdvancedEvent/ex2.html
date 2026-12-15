@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Coordinate Explorer</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .coordinates {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .coordinate-box {
+            flex: 1;
+            padding: 15px;
+            background: #e0f2fe;
+            border-radius: 8px;
+        }
+        .tracking-area {
+            height: 350px;
+            background: #e2e8f0;
+            border: 2px dashed #64748b;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        .marker {
+            width: 20px;
+            height: 20px;
+            background: #2563eb;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        #clickInfo {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mouse Coordinate Explorer</h1>
+
+        <div class="coordinates">
+            <div class="coordinate-box">
+                <h3>Client Coordinates</h3>
+                <p id="clientInfo">X: 0 | Y: 0</p>
+            </div>
+            <div class="coordinate-box">
+                <h3>Page Coordinates</h3>
+                <p id="pageInfo">X: 0 | Y: 0</p>
+            </div>
+            <div class="coordinate-box">
+                <h3>Difference</h3>
+                <p id="diffInfo">X: 0 | Y: 0</p>
+            </div>
+        </div>
+
+        <div class="tracking-area" id="trackingArea">
+            <div class="marker" id="marker"></div>
+        </div>
+
+        <p id="clickInfo">Click inside the tracking area.</p>
+    </div>
+
+    <script>
+        const trackingArea = document.getElementById("trackingArea");
+        const marker = document.getElementById("marker");
+        const clientInfo = document.getElementById("clientInfo");
+        const pageInfo = document.getElementById("pageInfo");
+        const diffInfo = document.getElementById("diffInfo");
+        const clickInfo = document.getElementById("clickInfo");
+
+        // 1. mousemove - tracking
+        trackingArea.addEventListener("mousemove", function(e) {
+            // 2. Client coordinates - viewport se
+            clientInfo.textContent = `X: ${e.clientX} | Y: ${e.clientY}`;
+
+            // 3. Page coordinates - poori page se (scroll ke saath)
+            pageInfo.textContent = `X: ${e.pageX} | Y: ${e.pageY}`;
+
+            // 4. Difference = page - client = scroll amount
+            let diffX = e.pageX - e.clientX;
+            let diffY = e.pageY - e.clientY;
+            diffInfo.textContent = `X: ${diffX} | Y: ${diffY}`;
+
+            // 5, 6, 7. Marker ko mouse ke peeche lagana
+            // tracking-area ke andar ki position nikalni hai
+            let rect = trackingArea.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            let y = e.clientY - rect.top;
+
+            marker.style.display = "block";
+            marker.style.left = x + "px";
+            marker.style.top = y + "px";
+        });
+
+        // 8. Click par coordinates dikhana
+        trackingArea.addEventListener("click", function(e) {
+            clickInfo.textContent = `Clicked at - Client: (${e.clientX}, ${e.clientY}) | Page: (${e.pageX}, ${e.pageY})`;
+        });
+
+        // Mouse bahar jaye to marker chhupao
+        trackingArea.addEventListener("mouseleave", function() {
+            marker.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
